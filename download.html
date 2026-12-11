@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shalom Workers - Apps on Google Play</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', 'Noto Sans Sinhala', sans-serif;
+      background-color: #ffffff;
+      color: #202124;
+    }
+    .play-green {
+      background-color: #01875f;
+    }
+    .play-green:hover {
+      background-color: #01704f;
+    }
+    .play-green-text {
+      color: #01875f;
+    }
+    /* Hide scrollbar for screenshot carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased pb-20 md:pb-8">
+
+  <!-- Top Play Store Style Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <!-- Google Play Triangle Icon -->
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+        <path d="M3.6 2.4C3.3 2.7 3.1 3.2 3.1 3.9V20.1C3.1 20.8 3.3 21.3 3.6 21.6L3.7 21.7L12.8 12.6V12.4V12.2L3.7 3.1L3.6 2.4Z" fill="#00D2FF"/>
+        <path d="M15.8 15.6L12.8 12.6V12.4V12.2L15.8 9.2L15.9 9.3L19.5 11.3C20.5 11.9 20.5 12.9 19.5 13.5L15.9 15.5L15.8 15.6Z" fill="#FFCE00"/>
+        <path d="M15.9 15.5L12.8 12.4L3.6 21.6C4 22 4.6 22 5.3 21.6L15.9 15.5Z" fill="#F43249"/>
+        <path d="M15.9 9.3L5.3 3.2C4.6 2.8 4 2.8 3.6 3.2L12.8 12.4L15.9 9.3Z" fill="#00EE76"/>
+      </svg>
+      <span class="text-xl font-medium text-gray-700 tracking-tight">Google Play</span>
+    </div>
+    <span class="text-xs font-medium bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200">
+      Official App Page
+    </span>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-6">
+
+    <!-- App Title & Icon Section -->
+    <section class="flex items-start gap-4 sm:gap-6">
+      <!-- App Icon -->
+      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-blue-900 via-blue-700 to-teal-500 shadow-md flex flex-col items-center justify-center text-white shrink-0 border border-gray-100">
+        <span class="text-2xl sm:text-3xl font-bold tracking-tight">₪</span>
+        <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider mt-0.5 text-amber-300">Shalom</span>
+      </div>
+
+      <!-- App Info -->
+      <div class="flex-1 min-w-0">
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
+          Shalom Workers
+        </h1>
+        <p class="play-green-text font-medium text-sm sm:text-base mt-1">
+          Shalom Workers Official • Israel Companion
+        </p>
+        <p class="text-xs text-gray-500 mt-0.5">
+          Contains ads • 100% Free
+        </p>
+      </div>
+    </section>
+
+    <!-- App Stats Strip (Play Store Style) -->
+    <section class="grid grid-cols-3 divide-x divide-gray-200 my-6 py-2 text-center">
+      <div class="px-2">
+        <div class="font-semibold text-sm sm:text-base text-gray-800 flex items-center justify-center gap-1">
+          <span>4.9</span>
+          <span class="text-xs">★</span>
+        </div>
+        <div class="text-xs text-gray-500 mt-0.5">Sri Lankan & Global</div>
+      </div>
+
+      <div class="px-2">
+        <div class="font-semibold text-sm sm:text-base text-gray-800 flex items-center justify-center gap-1">
+          <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>12 MB</span>
+        </div>
+        <div class="text-xs text-gray-500 mt-0.5">Fast Download</div>
+      </div>
+
+      <div class="px-2">
+        <div class="inline-block border border-gray-700 text-gray-800 font-bold text-xs px-1.5 py-0.5 rounded-sm">
+          18+
+        </div>
+        <div class="text-xs text-gray-500 mt-0.5">Rated for 18+</div>
+      </div>
+    </section>
+
+    <!-- Primary Install Button -->
+    <section class="flex flex-col sm:flex-row gap-3 mb-7">
+      <a href="#" class="download-btn play-green text-white font-medium text-base py-3 px-8 rounded-lg shadow-sm flex items-center justify-center gap-2 transition w-full sm:w-auto sm:min-w-[240px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+        </svg>
+        <span>Install on Google Play</span>
+      </a>
+
+      <button onclick="shareApp()" class="border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium text-sm py-3 px-5 rounded-lg flex items-center justify-center gap-2 transition">
+        <svg class="w-4 h-4 play-green-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+        </svg>
+        <span>Share with Friends</span>
+      </button>
+    </section>
+
+    <!-- Feature Preview Cards (Horizontal Scroll like Play Store Screenshots) -->
+    <section class="mb-8">
+      <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+        <!-- Card 1 -->
+        <div class="w-44 sm:w-48 shrink-0 rounded-xl bg-gradient-to-b from-blue-900 to-blue-700 text-white p-4 shadow-sm flex flex-col justify-between h-64">
+          <div>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">Feature 01</span>
+            <h3 class="font-bold text-base mt-3 leading-snug">OT සහ වැඩ පැය ගණකය</h3>
+            <p class="text-xs text-blue-100 mt-1.5">දිනපතා වැඩ කරන පැය ගණන සහ Overtime නිවැරදිව සටහන් කරගන්න.</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-2.5 text-center border border-white/15">
+            <div class="text-xs text-amber-300 font-semibold">Today OT</div>
+            <div class="text-lg font-bold">+ 3.5 Hours</div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="w-44 sm:w-48 shrink-0 rounded-xl bg-gradient-to-b from-emerald-800 to-teal-600 text-white p-4 shadow-sm flex flex-col justify-between h-64">
+          <div>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">Feature 02</span>
+            <h3 class="font-bold text-base mt-3 leading-snug">සජීවී ශෙකල් (ILS) රේට්</h3>
+            <p class="text-xs text-emerald-100 mt-1.5">අද ශෙකල් විනිමය අනුපාතය (ILS ➔ LKR) එසැණින් බලාගන්න.</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-2.5 text-center border border-white/15">
+            <div class="text-xs text-amber-300 font-semibold">Live Rate</div>
+            <div class="text-lg font-bold">1 ILS ➔ LKR</div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="w-44 sm:w-48 shrink-0 rounded-xl bg-gradient-to-b from-indigo-900 to-indigo-700 text-white p-4 shadow-sm flex flex-col justify-between h-64">
+          <div>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">Feature 03</span>
+            <h3 class="font-bold text-base mt-3 leading-snug">එදිනෙදා හීබෲ වචන</h3>
+            <p class="text-xs text-indigo-100 mt-1.5">රැකියා ස්ථානයේ භාවිතා වන හීබෲ වචන සිංහල උච්චාරණය සමඟ.</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-2.5 text-center border border-white/15">
+            <div class="text-base font-bold">שלום (Shalom)</div>
+            <div class="text-xs text-indigo-200">ආයුබෝවන් / සාමය</div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="w-44 sm:w-48 shrink-0 rounded-xl bg-gradient-to-b from-slate-800 to-slate-700 text-white p-4 shadow-sm flex flex-col justify-between h-64">
+          <div>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">Feature 04</span>
+            <h3 class="font-bold text-base mt-3 leading-snug">ඊශ්‍රායල පුවත් සහ හදිසි අංක</h3>
+            <p class="text-xs text-slate-200 mt-1.5">වැදගත් නිවේදන සහ තානාපති කාර්යාල / හදිසි දුරකථන අංක.</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-2.5 text-center border border-white/15">
+            <div class="text-xs text-rose-300 font-semibold">Emergency</div>
+            <div class="text-sm font-bold">100 • 101 • 102</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About this app -->
+    <section class="border-t border-gray-200 pt-6 mb-7">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold text-gray-900">About this app</h2>
+        <span class="text-xs font-medium bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full">6 Languages Supported</span>
+      </div>
+
+      <p class="text-sm text-gray-700 leading-relaxed mb-4">
+        <strong>Shalom Workers</strong> යනු ඊශ්‍රායලයේ සේවය කරන ශ්‍රී ලාංකිකයින් ඇතුළු සංක්‍රමණික ශ්‍රමිකයින්ගේ එදිනෙදා වැඩ පහසු කිරීම සඳහාම නිර්මාණය කළ යෙදුමකි. සිංහල භාෂාව ඇතුළු භාෂා 6කින් ඉතා පහසුවෙන් භාවිතා කළ හැකිය.
+      </p>
+
+      <ul class="space-y-2 text-sm text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="play-green-text font-bold">✓</span>
+          <span>දිනපතා වැඩ කරන පැය ගණන සහ Overtime (OT) පහසුවෙන් ගණනය කර සටහන් කරගැනීම.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="play-green-text font-bold">✓</span>
+          <span>සජීවී ශෙකල් (ILS) විනිමය අනුපාතය (LKR, USD, INR, PHP) එසැණින් පරීක්ෂා කිරීම.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="play-green-text font-bold">✓</span>
+          <span>එදිනෙදා භාවිතයට අත්‍යවශ්‍ය හීබෲ (Hebrew) වචන නිවැරදි උච්චාරණය සමඟ ඉගෙනීම.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="play-green-text font-bold">✓</span>
+          <span>ඊශ්‍රායලයේ නවතම පුවත් සහ හදිසි දුරකථන අංක එකම තැනකින් ලබාගැනීම.</span>
+        </li>
+      </ul>
+
+      <!-- Category Tags -->
+      <div class="flex flex-wrap gap-2 mt-5">
+        <span class="text-xs border border-gray-300 text-gray-600 px-3 py-1 rounded-full">Tools</span>
+        <span class="text-xs border border-gray-300 text-gray-600 px-3 py-1 rounded-full">Productivity</span>
+        <span class="text-xs border border-gray-300 text-gray-600 px-3 py-1 rounded-full">Sinhala • English • Hebrew</span>
+      </div>
+    </section>
+
+    <!-- Data Safety Section (Play Store Style) -->
+    <section class="border-t border-gray-200 pt-6 mb-6">
+      <h2 class="text-lg font-bold text-gray-900 mb-2">Data safety</h2>
+      <p class="text-xs text-gray-600 leading-relaxed mb-3">
+        Safety starts with understanding how developers collect and share your data. Your work logs and preferences are stored safely on your device.
+      </p>
+      <div class="border border-gray-200 rounded-xl p-4 space-y-3 text-xs text-gray-700">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <span>Verified on Google Play Protect</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>No personal work data shared with third parties</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Sticky Bottom Download Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 p-3 flex items-center justify-between gap-3 md:hidden z-50 shadow-lg">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 to-teal-500 flex items-center justify-center text-white font-bold shrink-0">
+        ₪
+      </div>
+      <div class="truncate">
+        <div class="text-sm font-bold text-gray-900 truncate">Shalom Workers</div>
+        <div class="text-[11px] text-gray-500">4.9 ★ • Free</div>
+      </div>
+    </div>
+    <a href="#" class="download-btn play-green text-white text-sm font-medium px-5 py-2.5 rounded-lg shrink-0">
+      Install
+    </a>
+  </div>
+
+  <script>
+    // ⚠️ ඔබේ සැබෑ Google Play Store ලින්ක් එක පහත පේළියට ඇතුළත් කරන්න:
+    const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.shalomw.docs";
+
+    // පිටුවේ ඇති සියලුම Install බොත්තම් වලට ඉහත ලින්ක් එක ස්වයංක්‍රීයව සම්බන්ධ වේ
+    document.querySelectorAll('.download-btn').forEach(btn => {
+      btn.href = PLAY_STORE_URL;
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+    });
+
+    function shareApp() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Shalom Workers App',
+          text: 'ඊශ්‍රායලයේ වැඩ කරන ඔයාටම හදපු Shalom Workers App එක දැන්ම Download කරගන්න!',
+          url: window.location.href
+        });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('App link copied! දැන් ඔබට මෙය WhatsApp හරහා මිතුරන්ට යැවිය හැක.');
+      }
+    }
+  </script>
+
+</body>
+</html>
