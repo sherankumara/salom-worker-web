@@ -1,233 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shalom Workers - Apps on Google Play</title>
-  <meta name="description" content="An all-in-one daily companion app designed to help workers in Israel track work hours, check currency exchange rates, learn Hebrew, and stay informed." />
+  <title>Shalom Workers - Official App for Workers in Israel</title>
+  <meta name="description" content="ඊශ්‍රායලයේ සේවය කරන ඔබගේ වැඩ පැය, OT, සජීවී ශෙකල් රේට් සහ හීබෲ වචන පහසුවෙන් බලාගැනීමට Shalom Workers App එක දැන්ම Download කරගන්න." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Roboto', 'Noto Sans Sinhala', sans-serif;
-      background-color: #ffffff;
-      color: #202124;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-    .play-green {
-      background-color: #01875f;
+
+    /* Download Button Attention Glow Animation */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 12px 24px -6px rgba(5, 150, 105, 0.45);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(16, 185, 129, 0), 0 16px 30px -4px rgba(5, 150, 105, 0.6);
+        transform: scale(1.02);
+      }
     }
-    .play-green:hover {
-      background-color: #01704f;
+
+    .cta-download-btn {
+      animation: pulseGlow 2.2s infinite ease-in-out;
     }
-    .play-green-text {
-      color: #01875f;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .cta-download-btn:hover {
+      animation: none;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 32px -6px rgba(5, 150, 105, 0.65);
     }
   </style>
 </head>
-<body class="antialiased pb-24 md:pb-10">
+<body class="antialiased pb-24 sm:pb-12">
 
-    <!-- Clean Official App Header (Meta Policy Safe) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200 px-4 sm:px-6 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-[#01875f] flex items-center justify-center text-white font-bold text-base">
-        ₪
+  <!-- Simple Top Navigation -->
+  <nav class="bg-white/90 backdrop-blur border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center text-amber-400 font-extrabold text-lg shadow-sm">
+          ₪
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Shalom Workers</span>
+          <span class="text-[11px] text-slate-500 font-medium">by App docs</span>
+        </div>
       </div>
-      <span class="text-lg font-bold text-gray-800 tracking-tight">Shalom Workers</span>
+
+      <a href="#" class="download-trigger bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition shadow-sm">
+        Download App
+      </a>
     </div>
-    <span class="text-xs font-medium bg-emerald-50 text-[#01875f] px-3 py-1 rounded-full border border-emerald-200">
-      Official App
-    </span>
-  </header>
+  </nav>
 
-  <!-- Main Content Container -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+  <!-- Hero Section with High-Focus Download Button -->
+  <header class="bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 text-white pt-10 pb-14 sm:pt-14 sm:pb-16 px-4 sm:px-6 relative overflow-hidden">
+    <!-- Decorative Background Glow -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-emerald-500/15 blur-3xl rounded-full pointer-events-none"></div>
 
-    <!-- App Header (Icon + Title + Developer) -->
-    <section class="flex items-start gap-4 sm:gap-6">
-      <!-- App Icon -->
-<img src="icon.png" alt="Shalom Workers Icon" class="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl shadow-md object-cover shrink-0 border border-gray-200" />
-
-      <!-- Title & Developer Info -->
-      <div class="flex-1 min-w-0">
-        <h1 class="text-2xl sm:text-4xl font-bold text-gray-900 leading-tight">
-          Shalom Workers
-        </h1>
-        <p class="play-green-text font-medium text-sm sm:text-base mt-1">
-          App docs
-        </p>
-        <p class="text-xs text-gray-500 mt-0.5">
-          Contains ads • Free Download
-        </p>
-
-        <!-- Desktop Install Button -->
-        <div class="hidden sm:flex items-center gap-3 mt-5">
-          <a href="#" class="install-link play-green text-white font-medium text-sm py-2.5 px-10 rounded-lg shadow-sm transition flex items-center justify-center gap-2">
-            <span>Install</span>
-          </a>
-          <button onclick="sharePage()" class="text-[#01875f] hover:bg-emerald-50 font-medium text-sm py-2.5 px-4 rounded-lg flex items-center gap-2 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-            </svg>
-            <span>Share</span>
-          </button>
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <!-- App Icon (Uses icon.png if available, falls back cleanly to styled icon) -->
+      <div class="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl shadow-2xl border-2 border-white/15 overflow-hidden bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center">
+        <img src="icon.png" alt="Shalom Workers App" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="hidden flex-col items-center justify-center text-white w-full h-full">
+          <span class="text-4xl font-extrabold text-amber-300 leading-none">₪</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest mt-1">Shalom</span>
         </div>
       </div>
-    </section>
 
-    <!-- Play Store Metrics Bar -->
-    <section class="grid grid-cols-3 divide-x divide-gray-200 my-6 py-2 text-center sm:max-w-md">
-      <div class="px-2">
-        <div class="font-semibold text-sm sm:text-base text-gray-800 flex items-center justify-center gap-1">
-          <span>4.9</span>
-          <span class="text-xs">★</span>
-        </div>
-        <div class="text-xs text-gray-500 mt-0.5">6 Languages</div>
-      </div>
+      <span class="inline-block bg-white/10 text-emerald-300 border border-emerald-400/30 text-xs font-semibold px-3.5 py-1 rounded-full mb-4">
+        🇮🇱 ඊශ්‍රායලයේ සේවය කරන ඔබ වෙනුවෙන්ම නිර්මාණය කළ යෙදුම
+      </span>
 
-      <div class="px-2">
-        <div class="font-semibold text-sm sm:text-base text-gray-800 flex items-center justify-center gap-1">
-          <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+        Shalom Workers
+      </h1>
+
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+        දිනපතා වැඩ පැය සහ OT ගණනය, සජීවී ශෙකල් (ILS) විනිමය අනුපාතය, හීබෲ වචන සහ ඊශ්‍රායලයේ වැදගත් තොරතුරු සියල්ල එකම තැනකින් ලබාගන්න.
+      </p>
+
+      <!-- PRIMARY HIGH-ATTENTION DOWNLOAD BUTTON -->
+      <div class="flex flex-col items-center justify-center gap-3">
+        <a href="#" class="download-trigger cta-download-btn bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-slate-950 font-extrabold text-lg sm:text-xl py-4 px-10 sm:px-14 rounded-2xl transition flex items-center justify-center gap-3 w-full sm:w-auto min-w-[280px]">
+          <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
           </svg>
-          <span>12 MB</span>
-        </div>
-        <div class="text-xs text-gray-500 mt-0.5">Fast Install</div>
-      </div>
-
-      <div class="px-2">
-        <div class="inline-block border border-gray-700 text-gray-800 font-bold text-xs px-1.5 py-0.5 rounded-sm">
-          18+
-        </div>
-        <div class="text-xs text-gray-500 mt-0.5">Rated for 18+</div>
-      </div>
-    </section>
-
-    <!-- Mobile Full-Width Install & Share Buttons -->
-    <section class="flex sm:hidden flex-col gap-2.5 mb-7">
-      <a href="#" class="install-link play-green text-white font-medium text-base py-3 rounded-lg shadow-sm text-center transition w-full">
-        Install
-      </a>
-      <button onclick="sharePage()" class="border border-gray-300 text-[#01875f] font-medium text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 w-full">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-        </svg>
-        <span>Share with Friends</span>
-      </button>
-    </section>
-
-    <!-- Play Store Visual App Screenshots Carousel -->
-<section class="mb-8">
-  <div class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
-    <img src="screen1.jpg" alt="OT & Work Tracker" class="h-72 sm:h-80 w-auto rounded-2xl shadow-md border border-gray-200 shrink-0 object-cover" />
-    <img src="screen2.jpg" alt="Live Shekel Rate" class="h-72 sm:h-80 w-auto rounded-2xl shadow-md border border-gray-200 shrink-0 object-cover" />
-    <img src="screen3.jpg" alt="Hebrew Vocabulary" class="h-72 sm:h-80 w-auto rounded-2xl shadow-md border border-gray-200 shrink-0 object-cover" />
-    <img src="screen4.jpg" alt="Israel News & Emergency" class="h-72 sm:h-80 w-auto rounded-2xl shadow-md border border-gray-200 shrink-0 object-cover" />
-  </div>
-</section>
-
-    <!-- About This App Section -->
-    <section class="border-t border-gray-200 pt-6 mb-8">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-lg sm:text-xl font-bold text-gray-900">About this app</h2>
-        <a href="#" class="install-link play-green-text text-sm font-medium flex items-center gap-1">
-          <span>Google Play</span>
-          <span>➔</span>
+          <span>Download App Now</span>
         </a>
+        <span class="text-xs text-slate-400 font-medium">
+          නොමිලේ ලබාගන්න (100% Free) • සිංහල ඇතුළු භාෂා 6කින්
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Description & Features Section -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
+
+    <!-- Overview Card -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+        Shalom Workers App එකෙන් ඔබට ලැබෙන පහසුකම්
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+        <strong>Shalom Workers</strong> යනු ඊශ්‍රායලයේ සේවය කරන ශ්‍රී ලාංකිකයින් ඇතුළු සංක්‍රමණික ශ්‍රමිකයින්ගේ එදිනෙදා රැකියා සහ ජීවිත කටයුතු පහසු කිරීම සඳහා සැකසූ සරල, වේගවත් ජංගම යෙදුමකි.
+      </p>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Feature 1 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg shrink-0">
+            ⏱️
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">වැඩ පැය සහ OT ගණකය</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              දිනපතා වැඩ කරන සාමාන්‍ය පැය ගණන සහ අතිකාල (Overtime) පැය නිවැරදිව සටහන් කර මාසික එකතුව බලාගන්න.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg shrink-0">
+            💱
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">සජීවී ශෙකල් (ILS) රේට්</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              අද ශෙකල් විනිමය අනුපාතය (ILS ➔ LKR / USD) එසැණින් පරීක්ෂා කර ඔබේ වැටුප ගණනය කරගන්න.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg shrink-0">
+            🗣️
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">එදිනෙදා හීබෲ (Hebrew) වචන</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              රැකියා ස්ථානයේදී සහ ගමන් බිමන් වලදී අත්‍යවශ්‍ය හීබෲ වචන සිංහල උච්චාරණය සමඟ පහසුවෙන් ඉගෙනගන්න.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-lg shrink-0">
+            🚨
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">ඊශ්‍රායල පුවත් සහ හදිසි අංක</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              වැදගත් ප්‍රවෘත්ති, තානාපති කාර්යාල තොරතුරු සහ හදිසි දුරකථන අංක එකම තැනකින් ලබාගන්න.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <p class="text-sm text-gray-700 leading-relaxed mb-3">
-        An all-in-one daily companion app designed to help workers in Israel track work hours, check currency exchange rates, learn Hebrew, and stay informed in multiple languages.
-      </p>
-
-      <p class="text-sm text-gray-700 leading-relaxed mb-4 bg-emerald-50/70 border border-emerald-100 rounded-xl p-3.5">
-        <strong>සිංහලෙන්ම පහසුවෙන් භාවිතා කරන්න:</strong> ඊශ්‍රායලයේ සේවය කරන ශ්‍රී ලාංකිකයින් ඇතුළු සංක්‍රමණික ශ්‍රමිකයින්ගේ එදිනෙදා වැඩ පහසු කිරීම සඳහාම නිර්මාණය කළ යෙදුමකි.
-      </p>
-
-      <ul class="space-y-2.5 text-sm text-gray-700">
-        <li class="flex items-start gap-2.5">
-          <span class="play-green-text font-bold">✓</span>
-          <span>Accurate daily work-hour and overtime tracker (OT සහ වැඩ පැය ගණකය)</span>
-        </li>
-        <li class="flex items-start gap-2.5">
-          <span class="play-green-text font-bold">✓</span>
-          <span>Live currency exchange rate updates (සජීවී ශෙකල් විනිමය අනුපාතය)</span>
-        </li>
-        <li class="flex items-start gap-2.5">
-          <span class="play-green-text font-bold">✓</span>
-          <span>Essential Hebrew vocabulary with pronunciation guides (එදිනෙදා හීබෲ වචන)</span>
-        </li>
-        <li class="flex items-start gap-2.5">
-          <span class="play-green-text font-bold">✓</span>
-          <span>Localized news and emergency contact directory (ඊශ්‍රායල පුවත් සහ හදිසි අංක)</span>
-        </li>
-        <li class="flex items-start gap-2.5">
-          <span class="play-green-text font-bold">✓</span>
-          <span>Multi-language support (Sinhala, English, Hindi, Filipino, Chinese & Arabic)</span>
-        </li>
-      </ul>
-
-      <!-- Play Store Category Chips -->
-      <div class="flex flex-wrap gap-2 mt-5">
-        <span class="text-xs border border-gray-300 text-gray-600 px-3 py-1 rounded-full">Tools</span>
-        <span class="text-xs border border-gray-300 text-gray-600 px-3 py-1 rounded-full">Productivity</span>
-        <span class="text-xs border border-gray-300 text-gray-600 px-3 py-1 rounded-full">Israel Workers</span>
+      <!-- Language Support Banner -->
+      <div class="mt-6 p-4 rounded-xl bg-blue-50/80 border border-blue-100 text-center">
+        <p class="text-xs sm:text-sm text-blue-950 font-medium">
+          🌐 <strong>Multi-Language Support:</strong> සිංහල • English • हिन्दी (Hindi) • Filipino • 中文 (Chinese) • العربية (Arabic)
+        </p>
       </div>
     </section>
 
-    <!-- Data Safety Section -->
-    <section class="border-t border-gray-200 pt-6 mb-8">
-      <h2 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">Data safety</h2>
-      <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
-        Safety starts with understanding how developers collect and share your data. Data privacy and security practices may vary based on your use, region, and age.
+    <!-- Bottom Call-To-Action Box -->
+    <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 text-center shadow-lg mb-8">
+      <h2 class="text-xl sm:text-2xl font-bold mb-2">
+        දැන්ම ඔබේ දුරකථනයට ලබාගන්න
+      </h2>
+      <p class="text-slate-300 text-sm mb-6 max-w-lg mx-auto">
+        පහළ බොත්තම Click කර නිල යෙදුම (Official App) ඔබගේ Android දුරකථනයට Download කරගන්න.
       </p>
-      <div class="border border-gray-200 rounded-xl p-4 space-y-3 text-xs sm:text-sm text-gray-700">
-        <div class="flex items-center gap-3">
-          <svg class="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#" class="download-trigger bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base py-3.5 px-8 rounded-xl transition flex items-center justify-center gap-2 w-full sm:w-auto">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
           </svg>
-          <span>Verified by Google Play Protect</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <svg class="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          <span>Work logs and personal settings are securely stored</span>
-        </div>
+          <span>Download Shalom Workers</span>
+        </a>
+        <button onclick="shareApp()" class="bg-white/10 hover:bg-white/15 text-white font-semibold text-sm py-3.5 px-6 rounded-xl transition w-full sm:w-auto">
+          මිතුරන්ට Share කරන්න
+        </button>
       </div>
     </section>
 
-    <!-- Footer (Preserving Privacy Policy & app-ads.txt links) -->
-    <footer class="border-t border-gray-200 pt-6 text-center text-xs text-gray-500 space-y-2">
-      <div class="flex items-center justify-center gap-3 font-medium text-gray-600">
-        <a href="/privacy.html" class="hover:underline">Privacy Policy</a>
+    <!-- Footer (AdMob & Privacy Policy Safe) -->
+    <footer class="text-center text-xs text-slate-500 space-y-2 pt-2">
+      <div class="flex items-center justify-center gap-3 font-medium text-slate-600">
+        <a href="https://sites.google.com/view/privacypolicyforshalomworkers" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 hover:underline">Privacy Policy</a>
         <span>|</span>
-        <a href="/app-ads.txt" class="hover:underline">app-ads.txt</a>
+        <a href="/app-ads.txt" target="_blank" class="hover:text-slate-900 hover:underline">app-ads.txt</a>
       </div>
       <p>© 2026 App docs. All rights reserved.</p>
     </footer>
 
   </main>
 
-  <!-- Mobile Sticky Bottom Install Bar -->
-  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 px-4 py-2.5 flex items-center justify-between gap-3 sm:hidden z-50 shadow-lg">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0f294a] to-[#01875f] flex items-center justify-center text-amber-300 font-bold text-lg shrink-0">
-        <img src="icon.png" alt="Shalom Workers" class="w-10 h-10 rounded-xl object-cover shrink-0" />
-      </div>
-      <div class="truncate">
-        <div class="text-sm font-bold text-gray-900 truncate">Shalom Workers</div>
-        <div class="text-[11px] text-gray-500">App docs • 4.9 ★</div>
-      </div>
+  <!-- Sticky Mobile Bottom Download Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 sm:hidden z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="min-w-0">
+      <div class="text-sm font-extrabold text-slate-900 truncate">Shalom Workers</div>
+      <div class="text-[11px] text-emerald-700 font-semibold">Free Android App • 6 Languages</div>
     </div>
-    <a href="#" class="install-link play-green text-white text-sm font-medium px-6 py-2 rounded-lg shrink-0">
-      Install
+    <a href="#" class="download-trigger bg-emerald-600 active:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-md shrink-0 flex items-center gap-1.5">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+      </svg>
+      <span>Download</span>
     </a>
   </div>
 
@@ -235,17 +226,17 @@
     // ⚠️ ඔබේ සැබෑ Google Play Store ලින්ක් එක පහත පේළියට ඇතුළත් කරන්න:
     const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.shalomw.docs";
 
-    document.querySelectorAll('.install-link').forEach(link => {
-      link.href = PLAY_STORE_URL;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+    document.querySelectorAll('.download-trigger').forEach(el => {
+      el.href = PLAY_STORE_URL;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
     });
 
-    function sharePage() {
+    function shareApp() {
       if (navigator.share) {
         navigator.share({
-          title: 'Shalom Workers - Google Play',
-          text: 'ඊශ්‍රායලයේ වැඩ කරන ඔයාටම හදපු Shalom Workers App එක දැන්ම Install කරගන්න!',
+          title: 'Shalom Workers App',
+          text: 'ඊශ්‍රායලයේ වැඩ කරන ඔයාටම හදපු Shalom Workers App එක දැන්ම Download කරගන්න!',
           url: window.location.href
         });
       } else {
