@@ -1,255 +1,882 @@
-<!DOCTYPE html>
-<html lang="si">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shalom Workers - App for Workers in Israel</title>
-  <meta name="description" content="ඊශ්‍රායලයේ සේවය කරන ඔබගේ වැඩ පැය, OT, සජීවී ශෙකල් රේට් සහ හීබෲ වචන පහසුවෙන් බලාගැනීමට Shalom Workers App එක දැන්ම Download කරගන්න." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="App Docs — useful Android apps made in Israel: Shalom Workers, TovScan, TimeLock and Signal Keeper.">
+<link rel="icon" href="assets/app-docs-logo.png">
+<title>App Docs — Android Apps Made in Israel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#050b1a; --bg2:#081228; --panel:rgba(148,184,255,.055); --panel2:rgba(148,184,255,.09);
+  --line:rgba(148,184,255,.15); --text:#eef4ff; --muted:#a9bad9; --muted2:#7e92b8;
+  --blue:#3b82f6; --cyan:#22d3ee; --violet:#8b5cf6;
+  --radius:22px;
+  --font-body:"Plus Jakarta Sans","Noto Sans Sinhala","Heebo",system-ui,sans-serif;
+  --font-head:"Sora","Noto Sans Sinhala","Heebo",system-ui,sans-serif;
+}
+html[lang="si"]{--font-body:"Noto Sans Sinhala","Plus Jakarta Sans",system-ui,sans-serif;--font-head:"Noto Sans Sinhala","Sora",system-ui,sans-serif}
+html[lang="he"]{--font-body:"Heebo","Plus Jakarta Sans",system-ui,sans-serif;--font-head:"Heebo","Sora",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--font-body);
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:var(--font-head);line-height:1.18;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(34,211,238,.35)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.grad{background:linear-gradient(92deg,#60a5fa,#22d3ee 55%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-    /* Download Button Attention Glow Animation */
-    @keyframes pulseGlow {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 12px 24px -6px rgba(5, 150, 105, 0.45);
-        transform: scale(1);
-      }
-      50% {
-        box-shadow: 0 0 0 12px rgba(16, 185, 129, 0), 0 16px 30px -4px rgba(5, 150, 105, 0.6);
-        transform: scale(1.02);
-      }
-    }
+/* ---------- background decor ---------- */
+.bg-decor{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(59,130,246,.20),transparent 60%),
+  radial-gradient(760px 480px at -10% 22%,rgba(34,211,238,.12),transparent 60%),
+  radial-gradient(700px 520px at 110% 78%,rgba(139,92,246,.10),transparent 60%),
+  linear-gradient(180deg,#071126 0%,var(--bg) 420px)}
+.bg-decor::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(148,184,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 520px at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 520px at 50% 0%,#000 30%,transparent 75%)}
 
-    .cta-download-btn {
-      animation: pulseGlow 2.2s infinite ease-in-out;
-    }
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,11,26,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
+.brand-logo{width:44px;height:44px;border-radius:13px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:0 6px 20px rgba(59,130,246,.35)}
+.brand-logo img{width:86%;height:86%;object-fit:contain}
+.brand-name{font-family:var(--font-head);font-weight:800;font-size:1.22rem;letter-spacing:-.01em}
+.brand-name span{color:var(--cyan)}
+.nav-links{display:flex;gap:6px}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;transition:.2s}
+.nav-links a:hover{color:var(--text);background:var(--panel2)}
+.lang-toggle{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;
+  padding:7px 13px;border-radius:999px;min-height:36px;min-width:44px;transition:.2s}
+.lang-toggle button.active{background:linear-gradient(92deg,var(--blue),#0ea5c6);color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.45)}
 
-    .cta-download-btn:hover {
-      animation: none;
-      transform: translateY(-2px);
-      box-shadow: 0 18px 32px -6px rgba(5, 150, 105, 0.65);
-    }
-  </style>
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+  color:#bfe3ff;font-weight:600;font-size:.86rem;padding:7px 14px;border-radius:999px}
+.hero-pill .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.hero h1{font-size:clamp(2.35rem,5.4vw,3.9rem);font-weight:800;margin-top:22px}
+.hero-sub{color:var(--muted);font-size:clamp(1.02rem,1.6vw,1.18rem);margin-top:20px;max-width:34em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1rem;
+  padding:14px 24px;border-radius:16px;min-height:52px;border:1px solid transparent;transition:.2s}
+.btn-primary{background:linear-gradient(92deg,var(--blue),#0891c2);color:#fff;box-shadow:0 12px 30px rgba(37,99,235,.42)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(37,99,235,.5)}
+.btn-ghost{background:var(--panel);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{background:var(--panel2);transform:translateY(-2px)}
+.hero-note{display:flex;align-items:center;gap:9px;color:var(--muted2);font-size:.92rem;margin-top:20px}
+.hero-note svg{flex:none}
+
+/* phone mockup */
+.phone-zone{position:relative;display:flex;justify-content:center;padding:14px 0 26px}
+.phone-glow{position:absolute;inset:8% 12%;background:radial-gradient(closest-side,rgba(59,130,246,.38),rgba(34,211,238,.14) 55%,transparent 75%);filter:blur(28px);border-radius:50%}
+.phone{position:relative;width:min(338px,88vw);border-radius:44px;padding:12px;
+  background:linear-gradient(160deg,#2a3c63,#0b1730 40%,#16264a);
+  box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.phone-screen{border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#0a1834,#060f22);padding:20px 18px 16px;min-height:520px;display:flex;flex-direction:column}
+.phone-notch{width:96px;height:24px;background:#050b1a;border-radius:999px;margin:0 auto 16px}
+.phone-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.phone-head .brand-logo{width:36px;height:36px;border-radius:10px}
+.phone-head b{font-family:var(--font-head);font-size:1.02rem}
+.phone-title{color:var(--muted2);font-size:.82rem;font-weight:600;margin:10px 2px 12px}
+.mini-app{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:13px 14px;margin-bottom:11px}
+.mini-app .ic{width:46px;height:46px;border-radius:14px;overflow:hidden;flex:none;background:#fff}
+.mini-app .ic img{width:100%;height:100%;object-fit:cover}
+.mini-app b{display:block;font-size:.93rem;line-height:1.3;white-space:nowrap}
+.mini-app small{color:var(--muted2);font-size:.78rem;font-weight:600;white-space:nowrap}
+.mini-app .st{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;white-space:nowrap;
+  padding:5px 9px;border-radius:999px;background:rgba(148,184,255,.1);color:#c7d8f5}
+.mini-app .st i{width:7px;height:7px;border-radius:50%;background:var(--acc,#94a3b8)}
+.phone-foot{margin-top:auto;display:flex;justify-content:center;gap:26px;padding-top:14px;color:var(--muted2)}
+.phone-foot svg{opacity:.75}
+.phone-foot .on{color:var(--cyan);opacity:1}
+.chip-float{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(10,24,52,.82);
+  border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:16px;padding:10px 15px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);font-weight:700;font-size:.9rem;animation:floaty 6s ease-in-out infinite}
+.chip-float small{display:block;color:var(--muted2);font-weight:600;font-size:.74rem;line-height:1.25}
+.chip-float .big{font-family:var(--font-head);font-size:1.15rem}
+.cf1{top:56px;inset-inline-start:-62px}
+.cf2{bottom:132px;inset-inline-end:-62px;animation-delay:-2s}
+.cf3{bottom:22px;inset-inline-start:-48px;animation-delay:-4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- stats ---------- */
+.stats{margin:34px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.stat{padding:26px 18px;text-align:center}
+.stat + .stat{border-inline-start:1px solid var(--line)}
+.stat b{font-family:var(--font-head);font-size:2.1rem;font-weight:800;display:block;line-height:1.1;
+  background:linear-gradient(92deg,#93c5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.9rem;font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:72px 0 8px}
+.sec-head{max-width:640px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+
+/* ---------- app cards ---------- */
+.apps-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.app-card{position:relative;border-radius:26px;padding:30px;overflow:hidden;
+  background:linear-gradient(165deg,var(--panel2),var(--panel) 55%);border:1px solid var(--line);
+  transition:transform .25s,border-color .25s}
+.app-card::before{content:"";position:absolute;inset:0 0 auto 0;height:190px;pointer-events:none;
+  background:radial-gradient(420px 190px at 18% 0%,var(--glow),transparent 70%)}
+.app-card:hover{transform:translateY(-4px);border-color:var(--acc-line)}
+.app-card > *{position:relative}
+.app-top{display:flex;align-items:flex-start;gap:18px}
+.app-ic{width:78px;height:78px;border-radius:21px;overflow:hidden;flex:none;background:#fff;
+  box-shadow:0 14px 32px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.12)}
+.app-ic img{width:100%;height:100%;object-fit:cover}
+.app-ic svg{width:100%;height:100%}
+.app-name{font-size:1.55rem;font-weight:800}
+.app-name .he-name{color:var(--muted);font-size:1.15rem;font-weight:700}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:.8rem;font-weight:700;
+  padding:6px 12px;border-radius:999px;background:var(--acc-soft);color:var(--acc-text);border:1px solid var(--acc-line)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.status.live i{box-shadow:0 0 0 4px var(--acc-soft);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--acc-soft)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.app-tag{font-family:var(--font-head);font-weight:700;font-size:1.13rem;margin-top:22px}
+.app-desc{color:var(--muted);margin-top:8px}
+.feat{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px}
+.feat li{display:flex;gap:11px;align-items:flex-start;color:#d7e4fa;font-weight:500}
+.feat svg{flex:none;margin-top:3px}
+.app-visual{margin-top:24px;background:rgba(4,10,24,.45);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.lang-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lang-chips span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:600}
+.score-row{display:flex;align-items:center;gap:20px}
+.score-ring{position:relative;width:86px;height:86px;flex:none}
+.score-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-head);font-size:1.5rem}
+.traffic{display:grid;gap:9px}
+.traffic div{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem}
+.traffic i{width:15px;height:15px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 6px rgba(0,0,0,.35)}
+.lock-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lock-count{font-family:var(--font-head);font-size:1.7rem;font-weight:800;letter-spacing:.02em}
+.lock-bar{flex:1;min-width:130px;height:10px;border-radius:999px;background:rgba(148,184,255,.14);overflow:hidden}
+.lock-bar i{display:block;height:100%;width:64%;border-radius:999px;background:linear-gradient(90deg,#0d9488,#2dd4bf)}
+.lock-sub{color:var(--muted);font-size:.9rem;font-weight:600;width:100%}
+.scene{border-radius:14px;overflow:hidden;line-height:0}
+.scene svg{width:100%;height:auto}
+.app-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.play-btn{display:inline-flex;align-items:center;gap:12px;background:#0b1220;border:1px solid rgba(255,255,255,.28);
+  color:#fff;text-decoration:none;border-radius:14px;padding:9px 20px 9px 16px;min-height:54px;transition:.2s}
+[dir="rtl"] .play-btn{padding:9px 16px 9px 20px}
+.play-btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.55);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.play-btn small{display:block;font-size:.66rem;letter-spacing:.08em;color:#cbd5e1;line-height:1.2}
+.play-btn b{font-family:var(--font-head);font-size:1.12rem;line-height:1.2}
+.soon-btn{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-weight:700;
+  border:1px dashed rgba(148,184,255,.35);border-radius:14px;padding:13px 19px;min-height:54px}
+.privacy-link{color:var(--muted);font-weight:600;font-size:.93rem;text-decoration:none;padding:10px 6px;min-height:40px;display:inline-flex;align-items:center;gap:7px}
+.privacy-link:hover{color:var(--cyan);text-decoration:underline}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:stretch}
+.about-card{background:linear-gradient(160deg,rgba(59,130,246,.16),rgba(34,211,238,.05) 60%),var(--panel);
+  border:1px solid var(--line);border-radius:26px;padding:38px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.about-logo{width:132px;height:132px;border-radius:34px;background:#fff;display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 24px 50px rgba(37,99,235,.35)}
+.about-logo img{width:88%;height:88%;object-fit:contain}
+.about-card h3{font-size:1.7rem;margin-top:24px}
+.about-card p{color:var(--muted);margin-top:8px;font-weight:600}
+.about-text p{color:var(--muted);font-size:1.06rem}
+.about-text p + p{margin-top:16px}
+.principles{display:grid;gap:14px;margin-top:28px}
+.principle{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;align-items:flex-start}
+.principle .p-ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--acc-soft);border:1px solid var(--acc-line)}
+.principle b{font-family:var(--font-head);display:block;font-size:1.02rem}
+.principle span{color:var(--muted);font-size:.95rem}
+
+/* ---------- contact ---------- */
+.contact-card{position:relative;overflow:hidden;border-radius:28px;padding:52px 40px;text-align:center;
+  background:linear-gradient(140deg,rgba(37,99,235,.32),rgba(8,145,194,.16) 55%,rgba(139,92,246,.14));
+  border:1px solid rgba(96,165,250,.35)}
+.contact-card h2{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:800}
+.contact-card p{color:#c9dbfb;margin:14px auto 0;max-width:36em}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
+.mail-btn{display:inline-flex;align-items:center;gap:11px;background:#fff;color:#0b2a5b;text-decoration:none;
+  font-weight:800;padding:15px 26px;border-radius:16px;min-height:54px;transition:.2s;word-break:break-all}
+.mail-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.copy-btn{display:inline-flex;align-items:center;gap:9px;background:rgba(5,11,26,.4);color:#fff;font-weight:700;
+  border:1px solid rgba(255,255,255,.35);padding:15px 24px;border-radius:16px;min-height:54px;transition:.2s}
+.copy-btn:hover{background:rgba(5,11,26,.65)}
+
+/* ---------- footer ---------- */
+footer{margin-top:84px;border-top:1px solid var(--line);background:rgba(4,9,20,.6)}
+.foot{padding:44px 0 34px;display:grid;gap:26px}
+.foot-top{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 10px}
+.foot-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 10px;min-height:40px;display:inline-flex;align-items:center;border-radius:10px}
+.foot-links a:hover{color:var(--cyan)}
+.foot-note{color:var(--muted2);font-size:.9rem;max-width:52em}
+.foot-rights{color:var(--muted2);font-size:.9rem}
+
+/* ---------- reveal ---------- */
+.js .rv{animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .chip-float,.status.live i{animation:none}
+  .js .rv{animation:none}
+  .btn:hover,.app-card:hover,.play-btn:hover,.mail-btn:hover{transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero{padding-top:44px}
+  .apps-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .brand-name{font-size:1.1rem}
+  .lang-toggle button{padding:7px 10px;min-width:40px}
+  section{padding-top:54px}
+  .app-card{padding:24px 20px}
+  .app-ic{width:64px;height:64px;border-radius:18px}
+  .app-name{font-size:1.35rem}
+  .contact-card{padding:40px 22px}
+  .phone-zone{padding-top:52px}
+  .cf1{inset-inline-start:2px;top:2px}
+  .cf2,.cf3{display:none}
+  .hero-ctas .btn{padding:14px 14px;font-size:.96rem}
+  .chip-float{padding:8px 12px;font-size:.82rem}
+  .hero-ctas .btn{flex:1;justify-content:center;text-align:center}
+}
+</style>
 </head>
-<body class="antialiased pb-24 sm:pb-12">
+<body>
+<div class="bg-decor" aria-hidden="true"></div>
 
-  <!-- Simple Top Navigation -->
-  <nav class="bg-white/90 backdrop-blur border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center text-amber-400 font-extrabold text-lg shadow-sm">
-          ₪
-        </div>
-        <div>
-          <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Shalom Workers</span>
-          <span class="text-[11px] text-slate-500 font-medium">by App docs</span>
-        </div>
-      </div>
-
-      <a href="https://play.google.com/store/apps/details?id=com.shalomw.docs" target="_blank" rel="noopener noreferrer" class="download-trigger bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition shadow-sm">
-        Download App
-      </a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="App Docs">
+      <span class="brand-logo"><img src="assets/app-docs-logo.png" alt="App Docs logo"></span>
+      <span class="brand-name">App<span>Docs</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#apps" data-i18n="nav_apps">Apps</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="si">සිංහල</button>
+      <button type="button" data-lang="he">עברית</button>
     </div>
-  </nav>
+  </div>
+</header>
 
-  <!-- Hero Section with High-Focus Download Button -->
-  <header class="bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 text-white pt-10 pb-14 sm:pt-14 sm:pb-16 px-4 sm:px-6 relative overflow-hidden">
-    <!-- Decorative Background Glow -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-emerald-500/15 blur-3xl rounded-full pointer-events-none"></div>
-
-    <div class="max-w-3xl mx-auto text-center relative z-10">
-      <!-- App Icon (Uses icon.png if available, falls back cleanly to styled icon) -->
-      <div class="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl shadow-2xl border-2 border-white/15 overflow-hidden bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center">
-        <img src="icon.png" alt="Shalom Workers App" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="hidden flex-col items-center justify-center text-white w-full h-full">
-          <span class="text-4xl font-extrabold text-amber-300 leading-none">₪</span>
-          <span class="text-[11px] font-bold uppercase tracking-widest mt-1">Shalom</span>
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="rv in">
+        <span class="hero-pill"><span class="dot"></span><span data-i18n="hero_pill">Android apps · Made in Israel</span></span>
+        <h1 data-i18n-html="hero_h1">Useful apps for <span class="grad">everyday life</span> in Israel.</h1>
+        <p class="hero-sub" data-i18n="hero_sub">App Docs builds simple, honest Android apps — for foreign workers, families and anyone who wants a clearer, calmer day. One developer, real care, no clutter.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#apps"><span data-i18n="cta_explore">Explore the apps</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.shalomw.docs" target="_blank" rel="noopener"><span data-i18n="cta_play">Get Shalom Workers</span></a>
         </div>
-      </div>
-
-      <span class="inline-block bg-white/10 text-emerald-300 border border-emerald-400/30 text-xs font-semibold px-3.5 py-1 rounded-full mb-4">
-        🇮🇱 ඊශ්‍රායලයේ සේවය කරන ඔබ වෙනුවෙන්ම නිර්මාණය කළ යෙදුම
-      </span>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-        Shalom Workers
-      </h1>
-
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-        දිනපතා වැඩ පැය සහ OT ගණනය, සජීවී ශෙකල් (ILS) විනිමය අනුපාතය, හීබෲ වචන සහ ඊශ්‍රායලයේ වැදගත් තොරතුරු සියල්ල එකම තැනකින් ලබාගන්න.
-      </p>
-
-      <!-- PRIMARY HIGH-ATTENTION DOWNLOAD BUTTON -->
-      <div class="flex flex-col items-center justify-center gap-3">
-        <a href="https://play.google.com/store/apps/details?id=com.shalomw.docs" target="_blank" rel="noopener noreferrer" class="download-trigger cta-download-btn bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-slate-950 font-extrabold text-lg sm:text-xl py-4 px-10 sm:px-14 rounded-2xl transition flex items-center justify-center gap-3 w-full sm:w-auto min-w-[280px]">
-          <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-          </svg>
-          <span>Download App Now</span>
-        </a>
-        <span class="text-xs text-slate-400 font-medium">
-          Google Play එකෙන් ලබාගන්න • සිංහල ඇතුළු භාෂා 6කින්
-        </span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main App Description & Features Section -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
-
-    <!-- Overview Card -->
-    <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-        Shalom Workers App එකෙන් ඔබට ලැබෙන පහසුකම්
-      </h2>
-      <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        <strong>Shalom Workers</strong> යනු ඊශ්‍රායලයේ සේවය කරන ශ්‍රී ලාංකිකයින් ඇතුළු සංක්‍රමණික ශ්‍රමිකයින්ගේ එදිනෙදා රැකියා සහ ජීවිත කටයුතු පහසු කිරීම සඳහා සැකසූ සරල, වේගවත් ජංගම යෙදුමකි.
-      </p>
-
-      <!-- Features Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Feature 1 -->
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg shrink-0">
-            ⏱️
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">වැඩ පැය සහ OT ගණකය</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-              දිනපතා වැඩ කරන සාමාන්‍ය පැය ගණන සහ අතිකාල (Overtime) පැය නිවැරදිව සටහන් කර මාසික එකතුව බලාගන්න.
-            </p>
-          </div>
-        </div>
-
-        <!-- Feature 2 -->
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg shrink-0">
-            💱
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">සජීවී ශෙකල් (ILS) රේට්</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-              අද ශෙකල් විනිමය අනුපාතය (ILS ➔ LKR / USD) එසැණින් පරීක්ෂා කර ඔබේ වැටුප ගණනය කරගන්න.
-            </p>
-          </div>
-        </div>
-
-        <!-- Feature 3 -->
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg shrink-0">
-            🗣️
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">එදිනෙදා හීබෲ (Hebrew) වචන</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-              රැකියා ස්ථානයේදී සහ ගමන් බිමන් වලදී අත්‍යවශ්‍ය හීබෲ වචන සිංහල උච්චාරණය සමඟ පහසුවෙන් ඉගෙනගන්න.
-            </p>
-          </div>
-        </div>
-
-        <!-- Feature 4 -->
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-lg shrink-0">
-            🚨
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">ඊශ්‍රායල පුවත් සහ හදිසි අංක</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-              වැදගත් ප්‍රවෘත්ති, තානාපති කාර්යාල තොරතුරු සහ හදිසි දුරකථන අංක එකම තැනකින් ලබාගන්න.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Language Support Banner -->
-      <div class="mt-6 p-4 rounded-xl bg-blue-50/80 border border-blue-100 text-center">
-        <p class="text-xs sm:text-sm text-blue-950 font-medium">
-          🌐 <strong>Multi-Language Support:</strong> සිංහල • English • हिन्दी (Hindi) • Filipino • 中文 (Chinese) • العربية (Arabic)
+        <p class="hero-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="hero_note">Shalom Workers is live on Google Play. More apps are on the way.</span>
         </p>
       </div>
-    </section>
 
-    <!-- Bottom Call-To-Action Box -->
-    <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 text-center shadow-lg mb-8">
-      <h2 class="text-xl sm:text-2xl font-bold mb-2">
-        දැන්ම ඔබේ දුරකථනයට ලබාගන්න
-      </h2>
-      <p class="text-slate-300 text-sm mb-6 max-w-lg mx-auto">
-        පහළ බොත්තම click කර Google Play එකෙන් Shalom Workers app එක ඔබගේ Android දුරකථනයට ලබාගන්න.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="https://play.google.com/store/apps/details?id=com.shalomw.docs" target="_blank" rel="noopener noreferrer" class="download-trigger bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base py-3.5 px-8 rounded-xl transition flex items-center justify-center gap-2 w-full sm:w-auto">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-          </svg>
-          <span>Download Shalom Workers</span>
-        </a>
-        <button onclick="shareApp()" class="bg-white/10 hover:bg-white/15 text-white font-semibold text-sm py-3.5 px-6 rounded-xl transition w-full sm:w-auto">
-          මිතුරන්ට Share කරන්න
-        </button>
+      <div class="phone-zone rv in" aria-hidden="true">
+        <div class="phone-glow"></div>
+        <div class="chip-float cf1">
+          <span class="big" style="color:#4ade80">82</span>
+          <span><small data-i18n="chip_score">Health score</small><span data-i18n="chip_score2">0–100, at a glance</span></span>
+        </div>
+        <div class="chip-float cf2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="#60a5fa" stroke-width="1.8"/><path d="M9 13h6M9 17h6" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span><small data-i18n="chip_report">Monthly report</small><span data-i18n="chip_report2">Ready to share</span></span>
+        </div>
+        <div class="chip-float cf3">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#22d3ee" stroke-width="1.8"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z" stroke="#22d3ee" stroke-width="1.8"/></svg>
+          <span><small data-i18n="chip_lang">6 languages</small><span data-i18n="chip_lang2">Your language first</span></span>
+        </div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-head">
+              <span class="brand-logo"><img src="assets/app-docs-logo.png" alt=""></span>
+              <b>App Docs</b>
+            </div>
+            <p class="phone-title" data-i18n="phone_title">Your apps</p>
+            <div class="mini-app" style="--acc:#34d399">
+              <span class="ic"><img src="assets/shalom.png" alt="" onerror="this.onerror=null;this.src='icon.png'"></span>
+              <span><b>Shalom Workers</b><small data-i18n="mini_shalom">Work · Rates · News</small></span>
+              <span class="st"><i></i><span data-i18n="st_live">Live</span></span>
+            </div>
+            <div class="mini-app" style="--acc:#fbbf24">
+              <span class="ic"><img src="assets/tovscan.png" alt=""></span>
+              <span><b>TovScan · טובסקן</b><small data-i18n="mini_tov">Food health scores</small></span>
+              <span class="st"><i></i><span data-i18n="st_closed">Testing</span></span>
+            </div>
+            <div class="mini-app" style="--acc:#2dd4bf">
+              <span class="ic"><img src="assets/timelock.png" alt=""></span>
+              <span><b>TimeLock</b><small data-i18n="mini_time">Encrypted vault</small></span>
+              <span class="st"><i></i><span data-i18n="st_soon">Soon</span></span>
+            </div>
+            <div class="mini-app" style="--acc:#a78bfa">
+              <span class="ic" id="mini-signal-ic"></span>
+              <span><b>Signal Keeper</b><small data-i18n="mini_signal">Lighthouse game</small></span>
+              <span class="st"><i></i><span data-i18n="st_dev">In dev</span></span>
+            </div>
+            <div class="phone-foot">
+              <svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.4-3.6 4.4-5.4 8-5.4s6.6 1.8 8 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
-
-    <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">අප ගැන</h2>
-      <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-3">
-        Shalom Workers යනු App docs විසින් සාදන ලද යෙදුමකි. එය ඊශ්‍රායලයේ සේවය කරන අයට වැඩ පැය, විනිමය අනුපාත, හීබෲ වචන සහ හදිසි තොරතුරු පහසුවෙන් බලාගැනීමට උපකාරී වේ.
-      </p>
-      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-        මෙම යෙදුම කිසිදු රජයකට හෝ රාජ්‍ය ආයතනයකට අනුබද්ධ නොවේ. විමසීම් සඳහා Facebook Page එක හරහා අප හා සම්බන්ධ වන්න.
-      </p>
-    </section>
-
-    <!-- Footer (AdMob & Privacy Policy Safe) -->
-    <footer class="text-center text-xs text-slate-500 space-y-2 pt-2">
-      <div class="flex items-center justify-center gap-3 font-medium text-slate-600">
-        <a href="https://sites.google.com/view/privacypolicyforshalomworkers" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 hover:underline">Privacy Policy</a>
-        <span>|</span>
-        <a href="/app-ads.txt" target="_blank" class="hover:text-slate-900 hover:underline">app-ads.txt</a>
-      </div>
-      <p>© 2026 App docs. All rights reserved.</p>
-    </footer>
-
-  </main>
-
-  <!-- Sticky Mobile Bottom Download Bar -->
-  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 sm:hidden z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-    <div class="min-w-0">
-      <div class="text-sm font-extrabold text-slate-900 truncate">Shalom Workers</div>
-      <div class="text-[11px] text-emerald-700 font-semibold">Android App • 6 Languages</div>
     </div>
-    <a href="https://play.google.com/store/apps/details?id=com.shalomw.docs" target="_blank" rel="noopener noreferrer" class="download-trigger bg-emerald-600 active:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-md shrink-0 flex items-center gap-1.5">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-      </svg>
-      <span>Download</span>
-    </a>
+
+    <div class="wrap">
+      <div class="stats rv">
+        <div class="stat"><b data-count="4">4</b><span data-i18n="stat1">Apps in the family</span></div>
+        <div class="stat"><b data-count="1">1</b><span data-i18n="stat2">Live on Google Play</span></div>
+        <div class="stat"><b data-count="6">6</b><span data-i18n="stat3">Languages in Shalom Workers</span></div>
+        <div class="stat"><b data-count="25">25</b><span data-i18n="stat4">Languages in the TimeLock guide</span></div>
+      </div>
+    </div>
   </div>
 
-  <script>
-    // ⚠️ ඔබේ සැබෑ Google Play Store ලින්ක් එක පහත පේළියට ඇතුළත් කරන්න:
-    const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.shalomw.docs";
+  <!-- ================= APPS ================= -->
+  <section id="apps">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 data-i18n-html="apps_h2">Meet the <span class="grad">apps</span></h2>
+        <p data-i18n="apps_sub">Each app solves one real problem — and does it well.</p>
+      </div>
 
+      <div class="apps-grid">
+        <!-- Shalom Workers -->
+        <article class="app-card rv" style="--acc:#3b82f6;--acc-soft:rgba(59,130,246,.14);--acc-line:rgba(96,165,250,.4);--acc-text:#93c5fd;--glow:rgba(59,130,246,.28)">
+          <div class="app-top">
+            <span class="app-ic"><img src="assets/shalom.png" alt="Shalom Workers icon" onerror="this.onerror=null;this.src='icon.png'"></span>
+            <div>
+              <h3 class="app-name">Shalom Workers</h3>
+              <span class="status live"><i></i><span data-i18n="status_live">Live on Google Play</span></span>
+            </div>
+          </div>
+          <p class="app-tag" data-i18n="shalom_tag">Your work life in Israel, organised.</p>
+          <p class="app-desc" data-i18n="shalom_desc">Built for foreign workers in Israel — track your hours, know your rates, stay informed.</p>
+          <ul class="feat">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="shalom_f1">Work hours &amp; overtime tracking</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="shalom_f2">Shareable monthly report</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="shalom_f3">Daily ILS exchange rates</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="shalom_f4">Daily news in your language</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="shalom_f5">Emergency numbers &amp; everyday Hebrew words</span></li>
+          </ul>
+          <div class="app-visual">
+            <div class="lang-chips" aria-label="Languages">
+              <span>සිංහල</span><span>English</span><span>हिन्दी</span><span>Filipino</span><span>中文</span><span>العربية</span>
+            </div>
+          </div>
+          <div class="app-actions">
+            <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.shalomw.docs" target="_blank" rel="noopener" aria-label="Get Shalom Workers on Google Play">
+              <svg width="26" height="28" viewBox="0 0 24 26" aria-hidden="true"><path d="M3.6 1.8 13.7 13 3.6 24.2c-.4-.3-.6-.9-.6-1.7V3.5c0-.8.2-1.4.6-1.7Z" fill="#00d2ff"/><path d="M17.4 9.3 13.7 13l3.7 3.7 4.4-2.5c1.3-.7 1.3-1.9 0-2.7l-4.4-2.2Z" fill="#ffe900"/><path d="M3.6 1.8c.4-.3 1-.3 1.8.1l12 7.4-3.7 3.7L3.6 1.8Z" fill="#00f076"/><path d="M3.6 24.2 13.7 13l3.7 3.7-12 7.4c-.8.4-1.4.4-1.8.1Z" fill="#ff3a44"/></svg>
+              <span><small>GET IT ON</small><b>Google Play</b></span>
+            </a>
+            <a class="privacy-link" href="privacy.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 5.8v5.4c0 4.6 3 8 7 9.8 4-1.8 7-5.2 7-9.8V5.8L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+              <span data-i18n="privacy">Privacy policy</span></a>
+          </div>
+        </article>
 
-    function shareApp() {
-      if (navigator.share) {
-        navigator.share({
-          title: 'Shalom Workers App',
-          text: 'ඊශ්‍රායලයේ වැඩ කරන ඔයාටම හදපු Shalom Workers App එක දැන්ම Download කරගන්න!',
-          url: window.location.href
-        });
-      } else {
-        navigator.clipboard.writeText(window.location.href);
-        alert('Link copied! දැන් ඔබට මෙය WhatsApp හරහා මිතුරන්ට යැවිය හැක.');
+        <!-- TovScan -->
+        <article class="app-card rv" style="--acc:#22c55e;--acc-soft:rgba(34,197,94,.14);--acc-line:rgba(74,222,128,.4);--acc-text:#86efac;--glow:rgba(34,197,94,.26)">
+          <div class="app-top">
+            <span class="app-ic"><img src="assets/tovscan.png" alt="TovScan icon"></span>
+            <div>
+              <h3 class="app-name">TovScan <span class="he-name">· טובסקן</span></h3>
+              <span class="status"><i></i><span data-i18n="status_closed">Closed testing · Coming soon</span></span>
+            </div>
+          </div>
+          <p class="app-tag" data-i18n="tov_tag">Know what's really in your food.</p>
+          <p class="app-desc" data-i18n="tov_desc">Scan a packaged-food barcode in Israel and see a clear health score in seconds.</p>
+          <ul class="feat">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(34,197,94,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="tov_f1">Scan packaged-food barcodes</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(34,197,94,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="tov_f2">A clear 0–100 health score</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(34,197,94,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="tov_f3">Sugar / salt / fat traffic lights</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(34,197,94,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="tov_f4">Compare two products side by side</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(34,197,94,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="tov_f5">Healthier alternatives</span></li>
+          </ul>
+          <div class="app-visual">
+            <div class="score-row">
+              <div class="score-ring" aria-hidden="true">
+                <svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="37" fill="none" stroke="rgba(148,184,255,.16)" stroke-width="8"/><circle cx="43" cy="43" r="37" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="41.8" transform="rotate(-90 43 43)"/></svg>
+                <b>82</b>
+              </div>
+              <div class="traffic">
+                <div><i style="background:#fbbf24"></i><span data-i18n="sugar">Sugar</span></div>
+                <div><i style="background:#22c55e"></i><span data-i18n="salt">Salt</span></div>
+                <div><i style="background:#ef4444"></i><span data-i18n="fat">Fat</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-actions">
+            <span class="soon-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              <span data-i18n="status_closed">Closed testing · Coming soon</span></span>
+            <a class="privacy-link" href="tovscan-privacy.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 5.8v5.4c0 4.6 3 8 7 9.8 4-1.8 7-5.2 7-9.8V5.8L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+              <span data-i18n="privacy">Privacy policy</span></a>
+          </div>
+        </article>
+
+        <!-- TimeLock -->
+        <article class="app-card rv" style="--acc:#14b8a6;--acc-soft:rgba(20,184,166,.14);--acc-line:rgba(45,212,191,.4);--acc-text:#5eead4;--glow:rgba(20,184,166,.26)">
+          <div class="app-top">
+            <span class="app-ic"><img src="assets/timelock.png" alt="TimeLock icon"></span>
+            <div>
+              <h3 class="app-name">TimeLock</h3>
+              <span class="status"><i></i><span data-i18n="status_soon">Coming soon</span></span>
+            </div>
+          </div>
+          <p class="app-tag" data-i18n="time_tag">Lock it away. Come back stronger.</p>
+          <p class="app-desc" data-i18n="time_desc">Seal a password or secret in an encrypted vault until the time you choose.</p>
+          <ul class="feat">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(20,184,166,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="time_f1">Encrypted vault with biometric unlock</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(20,184,166,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="time_f2">Lock for a time you choose</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(20,184,166,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="time_f3">Challenges and streaks that keep you going</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(20,184,166,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="time_f4">Achievement cards to celebrate wins</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(20,184,166,.18)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="time_f5">Guide in 25 languages</span></li>
+          </ul>
+          <div class="app-visual">
+            <div class="lock-row">
+              <span class="lock-count">07d 12h</span>
+              <span class="lock-bar" aria-hidden="true"><i></i></span>
+              <span class="lock-sub" data-i18n="lock_sub">Locked · 12-day streak</span>
+            </div>
+          </div>
+          <div class="app-actions">
+            <span class="soon-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.9"/></svg>
+              <span data-i18n="status_soon">Coming soon</span></span>
+            <a class="privacy-link" href="timelock-privacy.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 5.8v5.4c0 4.6 3 8 7 9.8 4-1.8 7-5.2 7-9.8V5.8L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+              <span data-i18n="privacy">Privacy policy</span></a>
+          </div>
+        </article>
+
+        <!-- Signal Keeper -->
+        <article class="app-card rv" style="--acc:#8b5cf6;--acc-soft:rgba(139,92,246,.16);--acc-line:rgba(167,139,250,.45);--acc-text:#c4b5fd;--glow:rgba(139,92,246,.3)">
+          <div class="app-top">
+            <span class="app-ic" id="signal-ic" role="img" aria-label="Signal Keeper lighthouse"></span>
+            <div>
+              <h3 class="app-name">Signal Keeper</h3>
+              <span class="status"><i></i><span data-i18n="status_dev">In development</span></span>
+            </div>
+          </div>
+          <p class="app-tag" data-i18n="signal_tag">A calm game of light and patience.</p>
+          <p class="app-desc" data-i18n="signal_desc">Guide ships safely through the night with colour signals from your lighthouse.</p>
+          <ul class="feat">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(139,92,246,.2)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="signal_f1">A calm lighthouse colour-signal game</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(139,92,246,.2)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="signal_f2">Guide ships safely at night</span></li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(139,92,246,.2)"/><path d="m8 12.5 2.7 2.7L16 9.5" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="signal_f3">Simple, beautiful, no stress</span></li>
+          </ul>
+          <div class="app-visual" style="padding:0;overflow:hidden">
+            <div class="scene" id="signal-scene" aria-hidden="true"></div>
+          </div>
+          <div class="app-actions">
+            <span class="soon-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              <span data-i18n="status_dev">In development</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 data-i18n-html="about_h2">About <span class="grad">App Docs</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card rv">
+          <span class="about-logo"><img src="assets/app-docs-logo.png" alt="App Docs logo"></span>
+          <h3>App Docs</h3>
+          <p data-i18n="about_by">By Thushara · Solo Android developer in Israel</p>
+        </div>
+        <div class="about-text rv">
+          <p data-i18n="about_p1">App Docs is the work of Thushara, a solo Android developer living in Israel. Every app he builds starts with a real-life problem — counting work hours, understanding a food label, or trying to break a bad habit.</p>
+          <p data-i18n="about_p2">No big company, no unnecessary features. Just useful, fast apps that speak your language.</p>
+          <div class="principles">
+            <div class="principle" style="--acc-soft:rgba(59,130,246,.14);--acc-line:rgba(96,165,250,.4)">
+              <span class="p-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 5.8v5.4c0 4.6 3 8 7 9.8 4-1.8 7-5.2 7-9.8V5.8L12 3Z" stroke="#60a5fa" stroke-width="1.9" stroke-linejoin="round"/><path d="m9 11.8 2.2 2.2 3.8-4" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><b data-i18n="pr1_t">Privacy first</b><span data-i18n="pr1_d">Your data stays yours.</span></span>
+            </div>
+            <div class="principle" style="--acc-soft:rgba(34,211,238,.12);--acc-line:rgba(34,211,238,.4)">
+              <span class="p-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19.5 16.4 12 21 12 21Z" stroke="#22d3ee" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
+              <span><b data-i18n="pr2_t">Made for real life</b><span data-i18n="pr2_d">Apps that solve real problems.</span></span>
+            </div>
+            <div class="principle" style="--acc-soft:rgba(139,92,246,.16);--acc-line:rgba(167,139,250,.45)">
+              <span class="p-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#a78bfa" stroke-width="1.9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z" stroke="#a78bfa" stroke-width="1.9"/></svg></span>
+              <span><b data-i18n="pr3_t">Multilingual by default</b><span data-i18n="pr3_d">In your language, from the start.</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card rv">
+        <h2 data-i18n="contact_h2">Talk to us</h2>
+        <p data-i18n="contact_sub">Questions, feedback or a problem with an app? Write to us — a real person replies.</p>
+        <div class="contact-actions">
+          <a class="mail-btn" href="mailto:support.appdocs@gmail.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            support.appdocs@gmail.com</a>
+          <button type="button" class="copy-btn" id="copy-email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span data-i18n="copy_email">Copy email</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-top">
+      <a class="brand" href="#top" aria-label="App Docs">
+        <span class="brand-logo"><img src="assets/app-docs-logo.png" alt="App Docs logo"></span>
+        <span class="brand-name">App<span>Docs</span></span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#apps" data-i18n="nav_apps">Apps</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <a href="privacy.html">Shalom Workers · <span data-i18n="privacy">Privacy policy</span></a>
+        <a href="tovscan-privacy.html">TovScan · <span data-i18n="privacy">Privacy policy</span></a>
+        <a href="timelock-privacy.html">TimeLock · <span data-i18n="privacy">Privacy policy</span></a>
+      </nav>
+    </div>
+    <p class="foot-note" data-i18n="footer_note">App Docs is an independent developer and is not affiliated with any government or official body.</p>
+    <p class="foot-rights" data-i18n="footer_rights">© 2026 App Docs. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Signal Keeper lighthouse artwork (crafted SVG) ---------- */
+function lighthouseSVG(id, wide){
+  var W = wide ? 560 : 200, H = wide ? 190 : 200;
+  var tx = wide ? 150 : 100;              /* tower centre x */
+  var top = wide ? 34 : 30, base = wide ? 158 : 172;
+  var stars = "";
+  var pts = [[28,26],[70,52],[112,20],[205,34],[262,18],[318,44],[392,24],[455,50],[515,28],[492,78],[352,72],[238,66],[44,86],[540,96],[150,58]];
+  for (var i=0;i<pts.length;i++){
+    var x = wide ? pts[i][0] : pts[i][0]*200/560, y = wide ? pts[i][1] : pts[i][1]*200/190;
+    stars += '<circle cx="'+x+'" cy="'+y+'" r="'+(i%3===0?2:1.3)+'" fill="#e0e7ff" opacity="'+(0.45+(i%4)*0.14)+'"/>';
+  }
+  return '' +
+  '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lighthouse at night">' +
+    '<defs>' +
+      '<linearGradient id="sky'+id+'" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#1e1b4b"/><stop offset=".62" stop-color="#312e81"/><stop offset="1" stop-color="#0b1e3f"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="beam'+id+'" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#fbbf24" stop-opacity=".85"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="lamp'+id+'" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="#fef3c7"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<clipPath id="tower'+id+'"><path d="M'+(tx-13)+' '+(top+26)+' L'+(tx+13)+' '+(top+26)+' L'+(tx+21)+' '+base+' L'+(tx-21)+' '+base+' Z"/></clipPath>' +
+    '</defs>' +
+    '<rect width="'+W+'" height="'+H+'" fill="url(#sky'+id+')"/>' + stars +
+    '<circle cx="'+(W-52)+'" cy="36" r="15" fill="#fef9c3" opacity=".92"/>' +
+    '<circle cx="'+(W-60)+'" cy="31" r="13" fill="#241f5e" opacity=".55"/>' +
+    /* light beams */
+    '<polygon points="'+tx+','+(top+12)+' '+(W-6)+','+(top-16)+' '+(W-6)+','+(top+52)+'" fill="url(#beam'+id+')" opacity=".5"/>' +
+    '<polygon points="'+tx+','+(top+12)+' 6,'+(top+40)+' 6,'+(top-4)+'" fill="url(#beam'+id+')" opacity=".28" transform="translate(0,0)"/>' +
+    /* tower */
+    '<g clip-path="url(#tower'+id+')">' +
+      '<rect x="'+(tx-24)+'" y="'+(top+24)+'" width="48" height="'+(base-top)+'" fill="#f1f5f9"/>' +
+      '<rect x="'+(tx-24)+'" y="'+(top+52)+'" width="48" height="24" fill="#7c3aed"/>' +
+      '<rect x="'+(tx-24)+'" y="'+(top+100)+'" width="48" height="24" fill="#7c3aed"/>' +
+    '</g>' +
+    '<rect x="'+(tx-4)+'" y="'+(top+62)+'" width="8" height="12" rx="4" fill="#fbbf24"/>' +
+    '<rect x="'+(tx-17)+'" y="'+(top+20)+'" width="34" height="7" rx="3" fill="#1e293b"/>' +
+    '<rect x="'+(tx-10)+'" y="'+(top+2)+'" width="20" height="19" rx="3" fill="#0f172a"/>' +
+    '<circle cx="'+tx+'" cy="'+(top+11)+'" r="17" fill="url(#lamp'+id+')"/>' +
+    '<circle cx="'+tx+'" cy="'+(top+11)+'" r="6" fill="#fde68a"/>' +
+    '<path d="M'+(tx-14)+' '+(top+3)+' L'+tx+' '+(top-11)+' L'+(tx+14)+' '+(top+3)+' Z" fill="#7c3aed"/>' +
+    /* rocks + sea */
+    '<path d="M'+(tx-52)+' '+H+' L'+(tx-30)+' '+(base-4)+' L'+(tx+34)+' '+(base-4)+' L'+(tx+58)+' '+H+' Z" fill="#111c33"/>' +
+    '<path d="M0 '+(H-26)+' Q '+(W*0.16)+' '+(H-38)+' '+(W*0.33)+' '+(H-26)+' T '+(W*0.66)+' '+(H-26)+' T '+W+' '+(H-26)+' L'+W+' '+H+' L0 '+H+' Z" fill="#0e3a5c" opacity=".9"/>' +
+    '<path d="M0 '+(H-14)+' Q '+(W*0.2)+' '+(H-24)+' '+(W*0.4)+' '+(H-14)+' T '+(W*0.8)+' '+(H-14)+' T '+W+' '+(H-14)+' L'+W+' '+H+' L0 '+H+' Z" fill="#155e86" opacity=".75"/>' +
+    /* little ship */
+    (wide ?
+      '<g transform="translate(430,'+(H-52)+')"><path d="M-26 18 L26 18 L18 30 L-18 30 Z" fill="#0f172a"/>' +
+      '<rect x="-3" y="-16" width="4" height="34" fill="#0f172a"/>' +
+      '<path d="M2 -15 L2 14 L22 14 Z" fill="#e2e8f0" opacity=".92"/>' +
+      '<path d="M-5 -10 L-5 14 L-20 14 Z" fill="#c4b5fd" opacity=".9"/>' +
+      '<circle cx="0" cy="-20" r="3.4" fill="#fbbf24"/></g>' : '') +
+  '</svg>';
+}
+document.getElementById('signal-ic').innerHTML = lighthouseSVG('a', false);
+document.getElementById('mini-signal-ic').innerHTML = lighthouseSVG('b', false);
+document.getElementById('signal-scene').innerHTML = lighthouseSVG('c', true);
+
+/* ---------- translations ---------- */
+var I18N = {
+en:{title:"App Docs — Android Apps Made in Israel",
+nav_apps:"Apps",nav_about:"About",nav_contact:"Contact",
+hero_pill:"Android apps · Made in Israel",
+hero_h1:'Useful apps for <span class="grad">everyday life</span> in Israel.',
+hero_sub:"App Docs builds simple, honest Android apps — for foreign workers, families and anyone who wants a clearer, calmer day. One developer, real care, no clutter.",
+cta_explore:"Explore the apps",cta_play:"Get Shalom Workers",
+hero_note:"Shalom Workers is live on Google Play. More apps are on the way.",
+chip_score:"Health score",chip_score2:"0–100, at a glance",
+chip_report:"Monthly report",chip_report2:"Ready to share",
+chip_lang:"6 languages",chip_lang2:"Your language first",
+phone_title:"Your apps",
+mini_shalom:"Work · Rates · News",mini_tov:"Food health scores",mini_time:"Encrypted vault",mini_signal:"Lighthouse game",
+st_live:"Live",st_closed:"Testing",st_soon:"Soon",st_dev:"In dev",
+stat1:"Apps in the family",stat2:"Live on Google Play",stat3:"Languages in Shalom Workers",stat4:"Languages in the TimeLock guide",
+apps_h2:'Meet the <span class="grad">apps</span>',apps_sub:"Each app solves one real problem — and does it well.",
+status_live:"Live on Google Play",status_closed:"Closed testing · Coming soon",status_soon:"Coming soon",status_dev:"In development",
+privacy:"Privacy policy",
+shalom_tag:"Your work life in Israel, organised.",
+shalom_desc:"Built for foreign workers in Israel — track your hours, know your rates, stay informed.",
+shalom_f1:"Work hours & overtime tracking",shalom_f2:"Shareable monthly report",shalom_f3:"Daily ILS exchange rates",
+shalom_f4:"Daily news in your language",shalom_f5:"Emergency numbers & everyday Hebrew words",
+tov_tag:"Know what's really in your food.",
+tov_desc:"Scan a packaged-food barcode in Israel and see a clear health score in seconds.",
+tov_f1:"Scan packaged-food barcodes",tov_f2:"A clear 0–100 health score",tov_f3:"Sugar / salt / fat traffic lights",
+tov_f4:"Compare two products side by side",tov_f5:"Healthier alternatives",
+sugar:"Sugar",salt:"Salt",fat:"Fat",
+time_tag:"Lock it away. Come back stronger.",
+time_desc:"Seal a password or secret in an encrypted vault until the time you choose.",
+time_f1:"Encrypted vault with biometric unlock",time_f2:"Lock for a time you choose",
+time_f3:"Challenges and streaks that keep you going",time_f4:"Achievement cards to celebrate wins",time_f5:"Guide in 25 languages",
+lock_sub:"Locked · 12-day streak",
+signal_tag:"A calm game of light and patience.",
+signal_desc:"Guide ships safely through the night with colour signals from your lighthouse.",
+signal_f1:"A calm lighthouse colour-signal game",signal_f2:"Guide ships safely at night",signal_f3:"Simple, beautiful, no stress",
+about_h2:'About <span class="grad">App Docs</span>',
+about_by:"By Thushara · Solo Android developer in Israel",
+about_p1:"App Docs is the work of Thushara, a solo Android developer living in Israel. Every app he builds starts with a real-life problem — counting work hours, understanding a food label, or trying to break a bad habit.",
+about_p2:"No big company, no unnecessary features. Just useful, fast apps that speak your language.",
+pr1_t:"Privacy first",pr1_d:"Your data stays yours.",
+pr2_t:"Made for real life",pr2_d:"Apps that solve real problems.",
+pr3_t:"Multilingual by default",pr3_d:"In your language, from the start.",
+contact_h2:"Talk to us",
+contact_sub:"Questions, feedback or a problem with an app? Write to us — a real person replies.",
+copy_email:"Copy email",copied:"Copied!",
+footer_note:"App Docs is an independent developer and is not affiliated with any government or official body.",
+footer_rights:"© 2026 App Docs. All rights reserved."},
+
+si:{title:"App Docs — ඊශ්‍රායලයේ නිර්මාණය කළ Android ඇප්",
+nav_apps:"ඇප්",nav_about:"අප ගැන",nav_contact:"සම්බන්ධ වන්න",
+hero_pill:"Android ඇප් · ඊශ්‍රායලයේ නිර්මාණය කළා",
+hero_h1:'ඊශ්‍රායලයේ <span class="grad">එදිනෙදා ජීවිතයට</span> ප්‍රයෝජනවත් ඇප්.',
+hero_sub:"App Docs මගින් සරල, විශ්වාසදායක Android ඇප් නිර්මාණය කරනවා — විදේශීය සේවකයන්ට, පවුල්වලට සහ පැහැදිලි, සන්සුන් දවසක් අවශ්‍ය හැමෝටම. එක් සංවර්ධකයෙක්, සැබෑ සැලකිල්ලක්, අනවශ්‍ය දේ නැහැ.",
+cta_explore:"ඇප් බලන්න",cta_play:"Shalom Workers ගන්න",
+hero_note:"Shalom Workers දැන් Google Play හි තිබෙනවා. තවත් ඇප් ඉක්මනින් එනවා.",
+chip_score:"සෞඛ්‍ය ලකුණ",chip_score2:"0–100, එක බැල්මෙන්",
+chip_report:"මාසික වාර්තාව",chip_report2:"බෙදාගන්න සූදානම්",
+chip_lang:"භාෂා 6ක්",chip_lang2:"ඔබේ භාෂාව මුලින්ම",
+phone_title:"ඔබේ ඇප්",
+mini_shalom:"රැකියාව · අනුපාත · පුවත්",mini_tov:"ආහාර සෞඛ්‍ය ලකුණු",mini_time:"සංකේතනය කළ vault එක",mini_signal:"ප්‍රදීපාගාර ක්‍රීඩාව",
+st_live:"සජීවීව",st_closed:"පරීක්ෂණයේ",st_soon:"ඉක්මනින්",st_dev:"හදමින්",
+stat1:"ඇප් පවුලේ ඇප්",stat2:"Google Play හි සජීවීව",stat3:"Shalom Workers හි භාෂා",stat4:"TimeLock මාර්ගෝපදේශයේ භාෂා",
+apps_h2:'<span class="grad">ඇප්</span> හඳුනාගන්න',apps_sub:"සෑම ඇප් එකක්ම සැබෑ ගැටලුවක් විසඳනවා — ඒක හොඳින්ම කරනවා.",
+status_live:"Google Play හි සජීවීව තිබේ",status_closed:"සංවෘත පරීක්ෂණය · ඉක්මනින් එයි",status_soon:"ඉක්මනින් එයි",status_dev:"සංවර්ධනය වෙමින් පවතී",
+privacy:"පෞද්ගලිකත්ව ප්‍රතිපත්තිය",
+shalom_tag:"ඊශ්‍රායලයේ ඔබේ රැකියා ජීවිතය, පිළිවෙලට.",
+shalom_desc:"ඊශ්‍රායලයේ විදේශීය සේවකයන් වෙනුවෙන් නිර්මාණය කළා — ඔබේ වැඩ පැය සටහන් කරන්න, විනිමය අනුපාත දැනගන්න, තොරතුරු ලබාගන්න.",
+shalom_f1:"වැඩ පැය සහ අතිකාල (overtime) සටහන් කිරීම",shalom_f2:"බෙදාගත හැකි මාසික වාර්තාව",shalom_f3:"දෛනික ෂෙකෙල් (ILS) විනිමය අනුපාත",
+shalom_f4:"ඔබේ භාෂාවෙන් දෛනික පුවත්",shalom_f5:"හදිසි අංක සහ එදිනෙදා හෙබ්‍රෙව් වචන",
+tov_tag:"ඔබේ ආහාරයේ ඇත්තටම තියෙන්නේ මොනවද කියලා දැනගන්න.",
+tov_desc:"ඊශ්‍රායලයේ ඇසුරුම් කළ ආහාරයක barcode එක scan කරලා තත්පර කිහිපයකින් පැහැදිලි සෞඛ්‍ය ලකුණක් බලන්න.",
+tov_f1:"ඇසුරුම් කළ ආහාර barcode scan කිරීම",tov_f2:"පැහැදිලි 0–100 සෞඛ්‍ය ලකුණ",tov_f3:"සීනි / ලුණු / මේදය සඳහා වර්ණ සංඥා",
+tov_f4:"නිෂ්පාදන දෙකක් එක ළඟ සංසන්දනය කිරීම",tov_f5:"වඩා සෞඛ්‍ය සම්පන්න විකල්ප",
+sugar:"සීනි",salt:"ලුණු",fat:"මේදය",
+time_tag:"වහලා දාන්න. ශක්තිමත්ව ආපහු එන්න.",
+time_desc:"ඔබ තෝරන වෙලාව වෙනකම් මුරපදයක් හෝ රහසක් සංකේතනය කළ vault එකක මුද්‍රා තබන්න.",
+time_f1:"සංකේතනය කළ vault එක, biometric ආරක්ෂාව සමඟ",time_f2:"ඔබ තෝරන කාලයකට lock කිරීම",
+time_f3:"ඔබව ඉදිරියට ගෙන යන අභියෝග සහ streaks",time_f4:"ජයග්‍රහණ සැමරීමට achievement කාඩ්පත්",time_f5:"භාෂා 25කින් මාර්ගෝපදේශය",
+lock_sub:"Lock කරලා · දින 12ක streak එකක්",
+signal_tag:"ආලෝකය සහ ඉවසීම ගැන සන්සුන් ක්‍රීඩාවක්.",
+signal_desc:"ඔබේ ප්‍රදීපාගාරයේ වර්ණ සංඥාවලින් නැව් රාත්‍රියේ ආරක්ෂිතව ගමන් කරවන්න.",
+signal_f1:"සන්සුන් ප්‍රදීපාගාර වර්ණ-සංඥා ක්‍රීඩාව",signal_f2:"රාත්‍රියේ නැව් ආරක්ෂිතව මඟ පෙන්වන්න",signal_f3:"සරලයි, ලස්සනයි, ආතතියක් නැහැ",
+about_h2:'<span class="grad">App Docs</span> ගැන',
+about_by:"තුෂාර විසින් · ඊශ්‍රායලයේ තනි Android සංවර්ධකයෙක්",
+about_p1:"App Docs කියන්නේ ඊශ්‍රායලයේ ජීවත් වන තනි Android සංවර්ධකයෙකු වන තුෂාරගේ නිර්මාණයයි. ඔහු හදන සෑම ඇප් එකක්ම පටන් ගන්නේ සැබෑ ජීවිතයේ ගැටලුවකින් — වැඩ පැය ගණන් කිරීම, ආහාර ලේබලයක් තේරුම් ගැනීම, නැත්නම් නරක පුරුද්දක් නවත්වන්න උත්සාහ කිරීම වගේ.",
+about_p2:"විශාල සමාගමක් නැහැ, අනවශ්‍ය විශේෂාංග නැහැ. ප්‍රයෝජනවත්, වේගවත්, ඔබේ භාෂාවෙන් කතා කරන ඇප් විතරයි.",
+pr1_t:"පෞද්ගලිකත්වය මුලින්ම",pr1_d:"ඔබේ දත්ත ඔබේමයි.",
+pr2_t:"සැබෑ ජීවිතයට",pr2_d:"සැබෑ ගැටලු විසඳන ඇප්.",
+pr3_t:"බහුභාෂා",pr3_d:"ආරම්භයේ සිටම ඔබේ භාෂාවෙන්.",
+contact_h2:"අප සමඟ කතා කරන්න",
+contact_sub:"ප්‍රශ්න, අදහස් හෝ ඇප් එකක ගැටලුවක්ද? අපට ලියන්න — සැබෑ පුද්ගලයෙක් පිළිතුරු දෙයි.",
+copy_email:"ඊමේල් එක පිටපත් කරන්න",copied:"පිටපත් කළා!",
+footer_note:"App Docs යනු ස්වාධීන සංවර්ධකයෙකි. එය කිසිදු රජයකට හෝ නිල ආයතනයකට අනුබද්ධ නැත.",
+footer_rights:"© 2026 App Docs. සියලුම හිමිකම් ඇවිරිණි."},
+
+he:{title:"App Docs — אפליקציות אנדרואיד שנוצרו בישראל",
+nav_apps:"אפליקציות",nav_about:"אודות",nav_contact:"צור קשר",
+hero_pill:"אפליקציות אנדרואיד · נוצר בישראל",
+hero_h1:'אפליקציות שימושיות ל<span class="grad">חיי היומיום</span> בישראל.',
+hero_sub:"App Docs יוצרת אפליקציות אנדרואיד פשוטות ואמינות — לעובדים זרים, למשפחות ולכל מי שרוצה יום ברור ורגוע יותר. מפתח אחד, אכפתיות אמיתית, בלי עומס מיותר.",
+cta_explore:"גלו את האפליקציות",cta_play:"הורידו את Shalom Workers",
+hero_note:"Shalom Workers כבר זמינה ב־Google Play. אפליקציות נוספות בדרך.",
+chip_score:"ציון בריאות",chip_score2:"0–100, במבט אחד",
+chip_report:"דוח חודשי",chip_report2:"מוכן לשיתוף",
+chip_lang:"6 שפות",chip_lang2:"השפה שלכם קודם",
+phone_title:"האפליקציות שלכם",
+mini_shalom:"עבודה · שערים · חדשות",mini_tov:"ציוני בריאות למזון",mini_time:"כספת מוצפנת",mini_signal:"משחק המגדלור",
+st_live:"זמינה",st_closed:"בבדיקה",st_soon:"בקרוב",st_dev:"בפיתוח",
+stat1:"אפליקציות במשפחה",stat2:"זמינה ב־Google Play",stat3:"שפות ב־Shalom Workers",stat4:"שפות במדריך של TimeLock",
+apps_h2:'הכירו את ה<span class="grad">אפליקציות</span>',apps_sub:"כל אפליקציה פותרת בעיה אמיתית אחת — ועושה את זה טוב.",
+status_live:"זמינה ב־Google Play",status_closed:"בדיקה סגורה · בקרוב",status_soon:"בקרוב",status_dev:"בפיתוח",
+privacy:"מדיניות פרטיות",
+shalom_tag:"חיי העבודה שלכם בישראל, מסודרים.",
+shalom_desc:"נבנתה עבור עובדים זרים בישראל — עקבו אחרי השעות, הכירו את שערי החליפין, הישארו מעודכנים.",
+shalom_f1:"מעקב שעות עבודה ושעות נוספות",shalom_f2:"דוח חודשי שאפשר לשתף",shalom_f3:"שערי חליפין יומיים של השקל (ILS)",
+shalom_f4:"חדשות יומיות בשפה שלכם",shalom_f5:"מספרי חירום ומילים בעברית ליומיום",
+tov_tag:"דעו מה באמת יש באוכל שלכם.",
+tov_desc:"סרקו ברקוד של מזון ארוז בישראל וראו ציון בריאות ברור תוך שניות.",
+tov_f1:"סריקת ברקוד של מזון ארוז",tov_f2:"ציון בריאות ברור 0–100",tov_f3:"רמזורים לסוכר / מלח / שומן",
+tov_f4:"השוואה בין שני מוצרים זה לצד זה",tov_f5:"חלופות בריאות יותר",
+sugar:"סוכר",salt:"מלח",fat:"שומן",
+time_tag:"נעלו את זה. חזרו חזקים יותר.",
+time_desc:"חתמו סיסמה או סוד בכספת מוצפנת עד הזמן שתבחרו.",
+time_f1:"כספת מוצפנת עם פתיחה ביומטרית",time_f2:"נעילה לזמן שתבחרו",
+time_f3:"אתגרים ורצפים ששומרים עליכם בתנועה",time_f4:"כרטיסי הישגים לחגוג ניצחונות",time_f5:"מדריך ב־25 שפות",
+lock_sub:"נעול · רצף של 12 ימים",
+signal_tag:"משחק רגוע של אור וסבלנות.",
+signal_desc:"הובילו ספינות בבטחה בלילה עם אותות צבע מהמגדלור שלכם.",
+signal_f1:"משחק אותות צבע רגוע במגדלור",signal_f2:"הובילו ספינות בבטחה בלילה",signal_f3:"פשוט, יפה, בלי לחץ",
+about_h2:'אודות <span class="grad">App Docs</span>',
+about_by:"מאת תושארה · מפתח אנדרואיד עצמאי בישראל",
+about_p1:"App Docs היא היצירה של תושארה, מפתח אנדרואיד עצמאי שחי בישראל. כל אפליקציה שהוא בונה מתחילה מבעיה אמיתית מהחיים — לספור שעות עבודה, להבין תווית מזון, או לנסות להפסיק הרגל רע.",
+about_p2:"בלי חברה גדולה ובלי תכונות מיותרות. רק אפליקציות שימושיות ומהירות שמדברות בשפה שלכם.",
+pr1_t:"פרטיות קודם",pr1_d:"הנתונים שלכם נשארים שלכם.",
+pr2_t:"לחיים האמיתיים",pr2_d:"אפליקציות שפותרות בעיות אמיתיות.",
+pr3_t:"רב־לשוני מההתחלה",pr3_d:"בשפה שלכם, מהרגע הראשון.",
+contact_h2:"דברו איתנו",
+contact_sub:"שאלות, משוב או בעיה באפליקציה? כתבו לנו — אדם אמיתי עונה.",
+copy_email:"העתקת האימייל",copied:"הועתק!",
+footer_note:"App Docs הוא מפתח עצמאי ואינו קשור לאף ממשלה או גוף רשמי.",
+footer_rights:"© 2026 App Docs. כל הזכויות שמורות."}
+};
+
+var currentLang = "en";
+function setLang(lang){
+  if (!I18N[lang]) lang = "en";
+  currentLang = lang;
+  var dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "he") ? "rtl" : "ltr";
+  document.title = dict.title;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-html");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll(".lang-toggle button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+  });
+}
+document.querySelectorAll(".lang-toggle button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+(function(){
+  var nav = (navigator.language || "en").toLowerCase();
+  if (nav.indexOf("si") === 0) setLang("si");
+  else if (nav.indexOf("he") === 0 || nav.indexOf("iw") === 0) setLang("he");
+  else setLang("en");
+})();
+
+/* ---------- copy email ---------- */
+document.getElementById("copy-email").addEventListener("click", function(){
+  var btn = this, label = btn.querySelector("[data-i18n]");
+  function done(){
+    label.textContent = I18N[currentLang].copied;
+    setTimeout(function(){ label.textContent = I18N[currentLang].copy_email; }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText("support.appdocs@gmail.com").then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = "support.appdocs@gmail.com";
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+
+/* ---------- reveal on scroll + count-up ---------- */
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){
+  var target = parseInt(el.getAttribute("data-count"), 10);
+  if (reduced || !target){ el.textContent = target; return; }
+  var start = null;
+  function step(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / 1100, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if ("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        en.target.classList.add("in");
+        en.target.querySelectorAll("[data-count]").forEach(countUp);
+        io.unobserve(en.target);
       }
-    }
-  </script>
-
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+  document.querySelectorAll("[data-count]").forEach(countUp);
+}
+</script>
 </body>
 </html>
